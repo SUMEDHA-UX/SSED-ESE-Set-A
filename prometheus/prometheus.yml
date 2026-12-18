@@ -10,7 +10,6 @@ scrape_configs:
   bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
   tls_config: {insecure_skip_verify: true}
   static_configs:
-  - targets: ['172.19.0.3:10250']
+  - targets: ['NODE_IP:10250']
   metric_relabel_configs:
   - {source_labels: [namespace], regex: bookstore, action: keep}
-

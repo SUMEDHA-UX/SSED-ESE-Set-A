@@ -1,3 +1,4 @@
+. "$PSScriptRoot/context.ps1"
 $ErrorActionPreference='Stop'
 if ((kubectl config current-context) -ne 'kind-seta') { throw 'Set KUBECONFIG using step 1.' }
 kubectl get pods,svc,pvc -n bookstore
@@ -17,4 +18,3 @@ foreach ($query in @('sum(rate(http_requests_total[5m]))','sum by (status_code) 
  foreach ($series in $results) {Write-Host $series.metric.status_code $series.value[1]}
 }
 Invoke-RestMethod http://127.0.0.1:23000/api/health | Format-Table database,version
-
