@@ -4,6 +4,8 @@
 
 Use branch `practice/seta`. This README supersedes the earlier practice guide. Evidence directly under evidence/ is historical. The final run is in evidence/audit/.
 
+[Final report (PDF)](docs/SSED-ESE-Set-A-Final-Submission.pdf) · [Word report](docs/SSED-ESE-Set-A-Final-Submission.docx) · [Verification checklist](docs/Verification.md)
+
 ## Public Docker Hub images
 
 - [sumedha1245/seta-api:v1](https://hub.docker.com/r/sumedha1245/seta-api)
@@ -29,7 +31,15 @@ React is compiled with Vite and served on port 80 by Nginx. Same-origin /api/ re
 | localhost:5000/seta-api:v1 | http://127.0.0.1:5000/v2/seta-api/tags/list |
 | localhost:5000/seta-web:v1 | http://127.0.0.1:5000/v2/seta-web/tags/list |
 
-The table above lists machine-local URLs. The registry is accessible from the host. A Kind node has separate loopback, so load.ps1 pulls from the host registry and imports into containerd. Another machine can reproduce the published tags with build.ps1. The audit tag is a separate rebuild, not a replacement for v1.
+The table above lists machine-local URLs. The registry is accessible from the host. A Kind node has separate loopback, so load.ps1 pulls from the host registry and imports into containerd. For a fresh local build, use build.ps1. To use the exact published images instead, pull the public v1 tags above and run these commands in place of build.ps1 before load.ps1.
+
+```powershell
+docker tag sumedha1245/seta-api:v1 localhost:5000/seta-api:v1
+docker tag sumedha1245/seta-web:v1 localhost:5000/seta-web:v1
+docker push localhost:5000/seta-api:v1
+docker push localhost:5000/seta-web:v1
+```
+ The audit tag is a separate rebuild, not a replacement for v1.
 
 ## Existing cluster
 
@@ -108,4 +118,5 @@ node capture.cjs prom
 # After cleanup
 .\audit.ps1
 ```
+
 
