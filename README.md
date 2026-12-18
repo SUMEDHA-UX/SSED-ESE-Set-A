@@ -1,3 +1,32 @@
+# Online Bookstore Set A practice run
+
+[Open the ordered walkthrough](README.practice.md) for the PowerShell commands, explanations and capture reminders. The original paper follows below. The local rehearsal uses a dedicated single-node Kind cluster named seta and Docker Desktop. The registry and URLs are local to this machine.
+
+| Resource | Address |
+| --- | --- |
+| Catalogue | http://127.0.0.1:28080 |
+| Metrics | http://127.0.0.1:28080/metrics |
+| Prometheus | http://127.0.0.1:29090/targets |
+| Grafana | http://127.0.0.1:23000/d/books/online-bookstore-monitoring |
+| Backend image | http://localhost:5000/v2/seta-api/tags/list |
+| Frontend image | http://localhost:5000/v2/seta-web/tags/list |
+
+## Reopen the running lab
+
+From ENDSEM, use step 1 of the walkthrough to select the kubeconfig. Enter SSED-ESE-Set-A, run `.\ports.ps1` if forwards have stopped and use `.\check.ps1` to verify the running services. The Grafana login is admin with the generated password retrieved privately in step 17. The monitoring data is ephemeral. A monitoring Pod replacement resets its local history. The dashboard and alert are provisioned again from files.
+
+## Reproduce on the existing Kind setup
+
+Use PowerShell 7.4 or newer. Docker Desktop, the seta node, kubeconfig, ssed-registry on port 5000 and the existing local-path provisioner are prerequisites. If missing from the host cache, run docker pull for postgres:16-alpine, prom/prometheus:v2.55.1 and grafana/grafana:11.6.0. Step 5 imports PostgreSQL and both app images. Build and preload images before applying deployments. A combined multi-platform import failed in this environment. Use the individual loads and the platform-specific monitoring import in the walkthrough.
+
+Apply only the numbered YAML files specified in the steps. database.ps1 substitutes a generated password for the Secret placeholder. The blank Ingress and HPA starters are unused because this solution uses NodePort. monitor.ps1 creates a cluster role granting nodes/metrics read access to the scraper. For this local Kind kubelet only, the scrape config skips certificate validation. Use a trusted kubelet certificate on a shared cluster. No production credentials belong in this repository.
+
+## Evidence and answers
+
+The [dashboard export](evidence/export.json), [rule](prometheus/alert.yaml), [Firing evaluation](evidence/firing.json), [scrape configuration](prometheus/prometheus.yml) and [screenshots](evidence/) document the run. The labelled file excerpts render saved command output or source. The catalogue, order, metrics, queries and Grafana captures come from Chrome. The simulated failures count towards the HTTP totals. This local practice branch belongs to the [SUMEDHA-UX fork](https://github.com/SUMEDHA-UX/SSED-ESE-Set-A). It uses the same starter revision as the instructor. No push, PR or Moodle submission has been made.
+
+---
+
 # SET A — ESE Question Paper SSED (AI316B)
 
 ## Task: Deployment of Fullstack Applications in Kubernetes
@@ -213,3 +242,7 @@ An example error-rate expression, if the relevant metric labels are available:
 ---
 
 Best of Luck
+
+
+
+
