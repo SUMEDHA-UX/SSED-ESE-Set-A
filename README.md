@@ -4,6 +4,18 @@
 
 Use branch `practice/seta`. This README supersedes the earlier practice guide. Evidence directly under evidence/ is historical. The final run is in evidence/audit/.
 
+## Public Docker Hub images
+
+- [sumedha1245/seta-api:v1](https://hub.docker.com/r/sumedha1245/seta-api)
+- [sumedha1245/seta-web:v1](https://hub.docker.com/r/sumedha1245/seta-web)
+
+Both public tags match the deployed v1 image digests. [Push, pull and public API verification](evidence/audit/docker-hub.txt).
+
+```powershell
+docker pull sumedha1245/seta-api:v1
+docker pull sumedha1245/seta-web:v1
+```
+
 ## Architecture
 
 React is compiled with Vite and served on port 80 by Nginx. Same-origin /api/ requests go to backend:3000. Express resolves postgres:5432 through Service DNS and reads DATABASE_URL from Kubernetes environment expansion. Secrets are generated on first use. The mounted books claim holds PostgreSQL data. Demo orders return HTTP 201 with an ID and are not stored.
@@ -17,7 +29,7 @@ React is compiled with Vite and served on port 80 by Nginx. Same-origin /api/ re
 | localhost:5000/seta-api:v1 | http://127.0.0.1:5000/v2/seta-api/tags/list |
 | localhost:5000/seta-web:v1 | http://127.0.0.1:5000/v2/seta-web/tags/list |
 
-All URLs are machine-local. The registry is accessible from the host. A Kind node has separate loopback, so load.ps1 pulls from the host registry and imports into containerd. Another machine can reproduce the published tags with build.ps1. The audit tag is a separate rebuild, not a replacement for v1.
+The table above lists machine-local URLs. The registry is accessible from the host. A Kind node has separate loopback, so load.ps1 pulls from the host registry and imports into containerd. Another machine can reproduce the published tags with build.ps1. The audit tag is a separate rebuild, not a replacement for v1.
 
 ## Existing cluster
 
